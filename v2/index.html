@@ -12,17 +12,21 @@ model-viewer{flex:1;width:100%;min-height:320px;--poster-color:transparent;--pro
 #msg{padding:10px 20px 4px;margin:0;font-size:15px}footer{padding:4px 20px 16px;font-size:12px;color:#4d575c}
 #pc{position:absolute;right:24px;top:24px;width:216px;padding:16px;background:#fff;border-radius:14px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.14);z-index:2}
 #pc[hidden]{display:none}#pc img{display:block;width:100%;height:auto}#pc b{display:block;font-size:16px;line-height:1.45}#pc span{display:block;font-size:13px;line-height:1.5;color:#4d575c;margin-top:4px}
+#ios{display:block;width:280px;margin:0 auto}#ios[hidden]{display:none}#ios img{display:block;width:280px;height:64px}
+.ios model-viewer .ar{display:none}
 </style></head><body>
 <header><h1>コンテナストッカー</h1><p>幅 約530mm / 奥行き 約2,340mm / 高さ 約1,570mm</p></header>
 <model-viewer id="v" src="container_stocker_motion2.glb" autoplay ios-src="container_stocker_motion2.usdz" alt="コンテナストッカーの3Dモデル" ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" camera-orbit="35deg 75deg auto" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="neutral" tone-mapping="neutral">
 <button slot="ar-button" class="ar">目の前の床に置く</button></model-viewer>
 <div id="pc" hidden><img src="qr.png" width="406" height="406" alt="このページを開くQRコード"><b>スマホで読み取ると、目の前の床に実物大で置けます</b><span>iPhoneはSafari、AndroidはChromeで開きます</span></div>
+<a id="ios" rel="ar" href="container_stocker_motion2.usdz#allowsContentScaling=0" hidden><img src="ar-button.svg" width="280" height="64" alt="目の前の床に置く"></a>
 <p id="msg" role="status">3Dデータを読み込んでいます。</p>
 <footer>公開されている3Dモデルを使った非公式の試作です。寸法は3Dモデルから測った目安で、動きの順番と箱の中の部品は推定です。</footer>
 <script type="module">
 const v=document.getElementById('v'),m=document.getElementById('msg');
+const ql=document.createElement('a').relList.supports('ar');if(ql){document.getElementById('ios').hidden=false;document.body.classList.add('ios')}
 const pc=matchMedia('(hover:hover) and (pointer:fine)').matches;
-v.addEventListener('load',()=>{const ar=v.canActivateAR;document.getElementById('pc').hidden=ar||!pc;
+v.addEventListener('load',()=>{const ar=ql||v.canActivateAR;document.getElementById('pc').hidden=ar||!pc;
 m.textContent=ar?'ボタンを押すとカメラが開きます。明るい場所で、床に向けてゆっくり左右に動かし、置いたら2〜3m離れて見てください。':pc?'ドラッグで回せます。':'この画面ではARを使えません。iPhoneはSafari、AndroidはChromeで開き直してください。ここでは回して見られます。'});
 v.addEventListener('error',()=>{m.textContent='3Dデータを読み込めませんでした。通信を確かめて、ページを開き直してください。'});
 v.addEventListener('ar-status',e=>{if(e.detail.status==='failed')m.textContent='ARを開始できませんでした。カメラの許可を確かめて、もう一度押してください。'});
