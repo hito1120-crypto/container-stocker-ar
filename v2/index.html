@@ -14,7 +14,7 @@ model-viewer{flex:1;width:100%;min-height:320px;--poster-color:transparent;--pro
 #pc[hidden]{display:none}#pc img{display:block;width:100%;height:auto}#pc b{display:block;font-size:16px;line-height:1.45}#pc span{display:block;font-size:13px;line-height:1.5;color:#4d575c;margin-top:4px}
 </style></head><body>
 <header><h1>コンテナストッカー</h1><p>幅 約530mm / 奥行き 約2,340mm / 高さ 約1,570mm</p></header>
-<model-viewer id="v" src="container_stocker_motion.glb" autoplay ios-src="container_stocker_motion.usdz" alt="コンテナストッカーの3Dモデル" ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" camera-orbit="35deg 75deg auto" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="neutral" tone-mapping="neutral">
+<model-viewer id="v" src="container_stocker_motion2.glb" autoplay ios-src="container_stocker_motion2.usdz" alt="コンテナストッカーの3Dモデル" ar ar-modes="scene-viewer webxr quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" camera-orbit="35deg 75deg auto" shadow-intensity="1" shadow-softness=".8" exposure="1" environment-image="neutral" tone-mapping="neutral">
 <button slot="ar-button" class="ar">目の前の床に置く</button></model-viewer>
 <div id="pc" hidden><img src="qr.png" width="406" height="406" alt="このページを開くQRコード"><b>スマホで読み取ると、目の前の床に実物大で置けます</b><span>iPhoneはSafari、AndroidはChromeで開きます</span></div>
 <p id="msg" role="status">3Dデータを読み込んでいます。</p>
@@ -23,7 +23,7 @@ model-viewer{flex:1;width:100%;min-height:320px;--poster-color:transparent;--pro
 const v=document.getElementById('v'),m=document.getElementById('msg');
 const pc=matchMedia('(hover:hover) and (pointer:fine)').matches;
 v.addEventListener('load',()=>{const ar=v.canActivateAR;document.getElementById('pc').hidden=ar||!pc;
-m.textContent=ar?'ボタンを押すとカメラが開きます。床に向けてゆっくり動かしてください。':pc?'ドラッグで回せます。':'この画面ではARを使えません。iPhoneはSafari、AndroidはChromeで開き直してください。ここでは回して見られます。'});
+m.textContent=ar?'ボタンを押すとカメラが開きます。明るい場所で、床に向けてゆっくり左右に動かし、置いたら2〜3m離れて見てください。':pc?'ドラッグで回せます。':'この画面ではARを使えません。iPhoneはSafari、AndroidはChromeで開き直してください。ここでは回して見られます。'});
 v.addEventListener('error',()=>{m.textContent='3Dデータを読み込めませんでした。通信を確かめて、ページを開き直してください。'});
 v.addEventListener('ar-status',e=>{if(e.detail.status==='failed')m.textContent='ARを開始できませんでした。カメラの許可を確かめて、もう一度押してください。'});
 </script></body></html>
